@@ -1,0 +1,151 @@
+{
+  "organization": {
+    "name": "Avvai Home & Orphanage",
+    "established": 1931,
+    "founder": "Dr. Muthulakshmi Reddy",
+    "tagline": "Life of Dignity Through Education",
+    "mission": "Life of dignity through Education",
+    "vision": "To provide Basic Education to every girl who enters the portal of Avvai Home and help them lead a normal life with dignity and self-respect.",
+    "about": "Avvai Home & Orphanage was established in 1931 by late Dr. Muthulakshmi Reddy to shelter, protect and educate the orphan girls, deserted women-irrespective of caste, creed or social status. Her sole objective was to provide empowerment and economic independence to poor girls and women and ultimately to be trained to lead a normal life with dignity and self respect."
+  },
+  "contact": {
+    "address": "No 24/41, Besant Avenue Road, Adyar, Chennai - 600 020",
+    "phone": [
+      "044 2491 3226",
+      "+91 82488 30220"
+    ],
+    "email": "avvaihome31@yahoo.co.in",
+    "website": "www.avvaihome.org",
+    "hours": {
+      "weekday": "9:00 AM - 6:00 PM",
+      "saturday": "9:00 AM - 6:00 PM",
+      "sunday": "Closed"
+    }
+  },
+  "impact": {
+    "girls_education": "900+",
+    "free_shelter": "180",
+    "board_exam_pass": "130",
+    "graduates": "25",
+    "current_residents": "189",
+    "staff": "16"
+  },
+  "programs": [
+    {
+      "name": "Residential Home",
+      "description": "Safe shelter and care for 189 children",
+      "features": [
+        "Well ventilated and clean dormitories with storage facility",
+        "Medical assistance 24 x 7",
+        "Purified hot/cold drinking water",
+        "Nutritious meals and beverages",
+        "Well ventilated kitchen with steam cooking",
+        "Clean and spacious dining hall",
+        "Regular counselling sessions",
+        "Indoor and outdoor play areas",
+        "TV room for recreation",
+        "Composting facilities",
+        "Monthly outings and entertainment",
+        "Grand festival celebrations",
+        "CCTV security across campus",
+        "Online class infrastructure",
+        "Laptops/tablets for all students",
+        "NEET guidance",
+        "Library with 370+ books",
+        "Sponsorship for higher studies",
+        "Scholarship assistance"
+      ]
+    },
+    {
+      "name": "Pre & Primary School",
+      "description": "Quality foundational education for young children"
+    },
+    {
+      "name": "T.V. Ramamurthi Higher Secondary School",
+      "description": "Comprehensive secondary and higher secondary education"
+    }
+  ],
+  "founder_info": {
+    "name": "Dr. Muthulakshmi Reddy",
+    "achievements": [
+      "First woman medical graduate in India",
+      "First woman to enter an Indian Legislature",
+      "First woman in the world to preside over a Legislative Assembly",
+      "Piloted Devadasi Abolition Act",
+      "Established prevention of trade in women initiatives",
+      "Established vigilance homes for rescued girls",
+      "Established homes for destitute children",
+      "Established first children's hospital in India (Prince of Wales Hospital, now Kasturba Hospital)"
+    ],
+    "origin_story": "In mid 1930, three teenage girls from Namakkal arrived at Dr. Muthulakshmi Reddy's home. They were from Devadasi community, liberated by her Devadasi Abolition Act. They sought asylum, education and normal life. That afternoon 'Avvai Home' was born. One ultimately became a Teacher, another a Doctor and the third a Staff Nurse."
+  },
+  "donations": {
+    "needs": [
+      "Teachers salary",
+      "Maintenance of the building",
+      "Electricity and water charges",
+      "Food expenditure",
+      "Uniforms for all students",
+      "Financial support for higher studies"
+    ],
+    "bank_details": {
+      "account_holder": "Avvai Home Orphanage",
+      "bank_name": "TNSC Bank (The Tamil Nadu State Apex Co-operative Bank Ltd)",
+      "bank_branch": "No.32, First Main Road, Gandhi Nagar, Adyar, Chennai \u2013 600020",
+      "account_number": "202035194",
+      "ifsc_code": "TNSC 0000001",
+      "micr_code": "600091002"
+    },
+    "tax_benefit": "80G of Income Tax Act 1961"
+  },
+  "faq": [
+    {
+      "question": "What is Avvai Home?",
+      "answer": "Avvai Home & Orphanage is a prestigious institution established in 1931 by Dr. Muthulakshmi Reddy. It provides shelter, protection, and education to orphan girls and deserted women irrespective of caste, creed, or social status."
+    },
+    {
+      "question": "Who founded Avvai Home?",
+      "answer": "Dr. Muthulakshmi Reddy, India's first woman medical graduate and the first woman to enter an Indian Legislature, founded Avvai Home in 1931."
+    },
+    {
+      "question": "How many girls does Avvai Home support?",
+      "answer": "Avvai Home supports over 900 girls through its educational programs. Additionally, 180 girls receive complete free shelter, food, clothing, education, and medical aid. Currently, 189 children reside at the home with 16 staff members."
+    },
+    {
+      "question": "What programs does Avvai Home offer?",
+      "answer": "Avvai Home offers three main programs: Residential Home (shelter and care), Pre & Primary School, and T.V. Ramamurthi Higher Secondary School."
+    },
+    {
+      "question": "What is the mission of Avvai Home?",
+      "answer": "The mission of Avvai Home is 'Life of dignity through Education.' The vision is to provide basic education to every girl and help them lead a normal life with dignity and self-respect."
+    },
+    {
+      "question": "How can I donate to Avvai Home?",
+      "answer": "You can donate through bank transfer (NEFT), cheque, or other means. Bank details: Account No. 202035194, IFSC Code TNSC 0000001, TNSC Bank, Gandhi Nagar, Adyar, Chennai. Donations are eligible for 80G income tax exemption."
+    },
+    {
+      "question": "What are the visiting hours?",
+      "answer": "Avvai Home is open Monday to Saturday from 9:00 AM to 6:00 PM. The office is closed on Sundays."
+    },
+    {
+      "question": "How can I volunteer at Avvai Home?",
+      "answer": "You can express your interest in volunteering by contacting Avvai Home at 044 2491 3226, +91 82488 30220, or avvaihome31@yahoo.co.in. We welcome individuals passionate about making a difference in girls' lives."
+    },
+    {
+      "question": "What facilities are available at the residential home?",
+      "answer": "The residential home features dormitories, 24x7 medical assistance, nutritious meals, clean kitchen facilities, counselling services, play areas, TV room, security cameras, online class infrastructure, library with 370+ books, and more."
+    },
+    {
+      "question": "Are donations tax-deductible?",
+      "answer": "Yes, donations to Avvai Home are eligible for exemption under Section 80G of the Income Tax Act 1961."
+    },
+    {
+      "question": "What is the impact of donations?",
+      "answer": "Your donations help provide education to 900+ girls annually, free shelter to 180 girls, help 130 girls pass board exams, enable 25 students to graduate, and support the overall operations of our three educational institutions."
+    },
+    {
+      "question": "How do I contact Avvai Home?",
+      "answer": "You can reach Avvai Home by phone at 044 2491 3226 or +91 82488 30220, by email at avvaihome31@yahoo.co.in, or by visiting the office at No 24/41, Besant Avenue Road, Adyar, Chennai - 600 020."
+    }
+  ]
+}

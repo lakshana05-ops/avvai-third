@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avvai Home &amp; Orphanage - Life of Dignity Through Education</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #2d7a3a;
+            --light-green: #e8f5e9;
+            --accent-green: #4caf50;
+            --white: #ffffff;
+            --dark-text: #333333;
+            --secondary-text: #666666;
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark-text);
+            background-color: var(--white);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .navbar {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-green);
+            cursor: pointer;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--primary-green);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-green);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent-green);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--primary-green);
+            transition: all 0.3s ease;
+        }
+
+        /* Page Sections */
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--light-green) 0%, #c8e6c9 100%);
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero h2 {
+            font-size: 1.5rem;
+            color: var(--secondary-text);
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-green);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-green);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-secondary {
+            background-color: var(--white);
+            color: var(--primary-green);
+            border: 2px solid var(--primary-green);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary-green);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        /* Mission & Vision Cards */
+        .mission-vision {
+            background-color: var(--light-green);
+            padding: 4rem 2rem;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .card p {
+            color: var(--secondary-text);
+            line-height: 1.8;
+        }
+
+        /* Impact Statistics */
+        .impact-stats {
+            padding: 4rem 2rem;
+            background-color: var(--primary-green);
+            color: var(--white);
+        }
+
+        .impact-stats h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Programs Overview */
+        .programs-overview {
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 3rem;
+        }
+
+        .program-card {
+            border-left: 4px solid var(--accent-green);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            background-color: var(--light-green);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .program-card:hover {
+            border-left-width: 8px;
+            padding-left: 2rem;
+        }
+
+        .program-card h3 {
+            color: var(--primary-green);
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .program-card p {
+            color: var(--secondary-text);
+            margin-bottom: 1rem;
+        }
+
+        .learn-more {
+            color: var(--accent-green);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .learn-more:hover {
+            text-decoration: underline;
+        }
+
+        /* About Section */
+        .about-quick {
+            background-color: var(--light-green);
+            padding: 4rem 2rem;
+        }
+
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .about-content h2 {
+            color: var(--primary-green);
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .about-content p {
+            color: var(--secondary-text);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        /* Founder Page */
+        .founder-hero {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--accent-green) 100%);
+            color: var(--white);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .founder-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .achievement-item {
+            background-color: var(--light-green);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-green);
+            color: var(--dark-text);
+        }
+
+        .achievement-item::before {
+            content: '✓';
+            color: var(--accent-green);
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin-right: 0.5rem;
+        }
+
+        .origin-story {
+            background-color: var(--light-green);
+            padding: 3rem;
+            border-radius: 12px;
+            margin-top: 3rem;
+        }
+
+        .origin-story h3 {
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+
+        .origin-story p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--dark-text);
+        }
+
+        /* Programs Detail Page */
+        .programs-detail {
+            padding: 3rem 2rem;
+        }
+
+        .program-section {
+            margin-bottom: 4rem;
+        }
+
+        .program-section h2 {
+            color: var(--primary-green);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--accent-green);
+        }
+
+        .facilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .facility-item {
+            background-color: var(--light-green);
+            padding: 1rem;
+            border-radius: 6px;
+            border-left: 3px solid var(--accent-green);
+            color: var(--dark-text);
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .facility-item::before {
+            content: '▸';
+            color: var(--accent-green);
+            font-weight: bold;
+            margin-right: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        /* Donation Page */
+        .donation-needs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .need-card {
+            background-color: var(--light-green);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            border-top: 4px solid var(--accent-green);
+            transition: all 0.3s ease;
+        }
+
+        .need-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .need-card h3 {
+            color: var(--primary-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .bank-details {
+            background-color: var(--light-green);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+
+        .bank-details h3 {
+            color: var(--primary-green);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .detail-row {
+            display: flex;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(45, 122, 58, 0.2);
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: var(--primary-green);
+            min-width: 180px;
+        }
+
+        .detail-value {
+            color: var(--dark-text);
+        }
+
+        .tax-benefit {
+            background-color: var(--accent-green);
+            color: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .tax-benefit h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* FAQ Accordion */
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background-color: var(--white);
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .faq-question {
+            background-color: var(--primary-green);
+            color: var(--white);
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background-color: var(--accent-green);
+        }
+
+        .faq-question h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .faq-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            background-color: var(--light-green);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 1.5rem;
+        }
+
+        .faq-answer p {
+            color: var(--dark-text);
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* Contact Page */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-card {
+            background-color: var(--light-green);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            color: var(--accent-green);
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h3 {
+            color: var(--primary-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-card p,
+        .contact-card a {
+            color: var(--secondary-text);
+            text-decoration: none;
+        }
+
+        .contact-card a:hover {
+            color: var(--primary-green);
+            text-decoration: underline;
+        }
+
+        .contact-form {
+            background-color: var(--light-green);
+            padding: 3rem;
+            border-radius: 12px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--primary-green);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--primary-green);
+            border-radius: 6px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-green);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--primary-green);
+            color: var(--white);
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.8;
+            text-decoration: none;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: var(--white);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: var(--shadow);
+                padding: 2rem 0;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero h2 {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .detail-row {
+                flex-direction: column;
+            }
+
+            .detail-label {
+                margin-bottom: 0.25rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="showPage('home')">Avvai Home</div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a class="nav-link active" onclick="showPage('home')">Home</a></li>
+                <li><a class="nav-link" onclick="showPage('founder')">About Founder</a></li>
+                <li><a class="nav-link" onclick="showPage('programs')">Our Programs</a></li>
+                <li><a class="nav-link" onclick="showPage('impact')">Impact</a></li>
+                <li><a class="nav-link" onclick="showPage('donate')">Donate</a></li>
+                <li><a class="nav-link" onclick="showPage('faqs')">FAQs</a></li>
+                <li><a class="nav-link" onclick="showPage('contact')">Contact</a></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page-section active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Life of Dignity Through Education</h1>
+            <h2>Avvai Home &amp; Orphanage - Empowering Girls Since 1931</h2>
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="showPage('donate')">Donate Now</button>
+                <button class="btn btn-secondary" onclick="showPage('founder')">Learn More</button>
+            </div>
+        </section>
+
+        <!-- Mission & Vision -->
+        <section class="mission-vision">
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Our Mission</h3>
+                    <p>Life of dignity through Education</p>
+                </div>
+                <div class="card">
+                    <h3>Our Vision</h3>
+                    <p>To provide Basic Education to every girl who enters the portal of Avvai Home and help them lead a normal life with dignity and self-respect.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Impact Statistics -->
+        <section class="impact-stats">
+            <h2>Our Impact</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">900+</div>
+                    <div class="stat-label">Girls Receiving Education</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">180</div>
+                    <div class="stat-label">Girls with Free Shelter</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">130</div>
+                    <div class="stat-label">Board Exam Pass</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">25</div>
+                    <div class="stat-label">Students Graduate</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Programs Overview -->
+        <section class="programs-overview">
+            <div class="container">
+                <h2 class="section-title">Our Programs</h2>
+                <div class="program-card">
+                    <h3>Residential Home</h3>
+                    <p>Safe shelter and care for 189 children with comprehensive facilities and support services.</p>
+                    <a class="learn-more" onclick="showPage('programs')">Learn More →</a>
+                </div>
+                <div class="program-card">
+                    <h3>Pre &amp; Primary School</h3>
+                    <p>Quality foundational education for young children in a nurturing environment.</p>
+                    <a class="learn-more" onclick="showPage('programs')">Learn More →</a>
+                </div>
+                <div class="program-card">
+                    <h3>T.V. Ramamurthi Higher Secondary School</h3>
+                    <p>Comprehensive secondary and higher secondary education preparing students for future success.</p>
+                    <a class="learn-more" onclick="showPage('programs')">Learn More →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Quick Facts -->
+        <section class="about-quick">
+            <div class="about-content">
+                <h2>About Avvai Home &amp; Orphanage</h2>
+                <p>Avvai Home &amp; Orphanage was established in 1931 by late Dr. Muthulakshmi Reddy to shelter, protect and educate the orphan girls, deserted women-irrespective of caste, creed or social status.</p>
+                <p>Since its inception, Avvai Home has been a beacon of hope and dignity for countless girls, providing them not just with education, but with the tools and confidence to lead independent, dignified lives.</p>
+                <p><strong>Current Operations:</strong> Today, we support over 900 girls through our educational programs, with 189 children currently residing at our home under the care of 16 dedicated staff members.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- ABOUT FOUNDER PAGE -->
+    <div id="founder" class="page-section">
+        <section class="founder-hero">
+            <h1>Dr. Muthulakshmi Reddy</h1>
+            <h2>Visionary &amp; Pioneer</h2>
+        </section>
+
+        <div class="container">
+            <h2 class="section-title">Achievements &amp; Legacy</h2>
+            <div class="achievements-grid">
+                <div class="achievement-item">First woman medical graduate in India</div>
+                <div class="achievement-item">First woman to enter an Indian Legislature</div>
+                <div class="achievement-item">First woman in the world to preside over a Legislative Assembly</div>
+                <div class="achievement-item">Piloted the Devadasi Abolition Act</div>
+                <div class="achievement-item">Established prevention of trade in women initiatives</div>
+                <div class="achievement-item">Established vigilance homes for rescued girls</div>
+                <div class="achievement-item">Established homes for destitute children</div>
+                <div class="achievement-item">Established first children's hospital in India (now Kasturba Hospital)</div>
+            </div>
+
+            <div class="origin-story">
+                <h3>The Origin Story</h3>
+                <p>In mid 1930, three teenage girls from Namakkal arrived at Dr. Muthulakshmi Reddy's home. They were from Devadasi community, liberated by her Devadasi Abolition Act. They sought asylum, education and normal life.</p>
+                <p><strong>That afternoon 'Avvai Home' was born.</strong></p>
+                <p>Through Dr. Reddy's vision and dedication, these three young women received the education and support they needed. One became a Teacher, another a Doctor, and the third a Staff Nurse - a testament to the transformative power of education and opportunity.</p>
+                <p>This inspiring story continues to motivate our mission today, as we carry forward Dr. Reddy's legacy of empowering women through education and dignity.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROGRAMS PAGE -->
+    <div id="programs" class="page-section">
+        <div class="programs-detail">
+            <div class="container">
+                <h1 class="section-title">Our Programs</h1>
+
+                <!-- Residential Home -->
+                <div class="program-section">
+                    <h2>Residential Home</h2>
+                    <p><strong>Safe shelter and care for 189 children</strong></p>
+                    <div class="facilities-grid">
+                        <div class="facility-item">Well ventilated and clean dormitories with storage facility</div>
+                        <div class="facility-item">Medical assistance 24 x 7</div>
+                        <div class="facility-item">Purified hot/cold drinking water</div>
+                        <div class="facility-item">Nutritious meals and beverages provided for all inmates</div>
+                        <div class="facility-item">Well ventilated kitchen with steam cooking facility</div>
+                        <div class="facility-item">Clean and spacious dining hall</div>
+                        <div class="facility-item">Regular counselling sessions for all students</div>
+                        <div class="facility-item">Indoor and outdoor play areas</div>
+                        <div class="facility-item">TV room for recreation</div>
+                        <div class="facility-item">Composting facilities for wet waste</div>
+                        <div class="facility-item">Monthly outings and entertainment</div>
+                        <div class="facility-item">Grand scale festival celebrations</div>
+                        <div class="facility-item">CCTV cameras across complete campus</div>
+                        <div class="facility-item">Online class infrastructure</div>
+                        <div class="facility-item">Laptops/tablets for hands-on learning</div>
+                        <div class="facility-item">NEET preparation guidance</div>
+                        <div class="facility-item">Library with 370+ books</div>
+                        <div class="facility-item">Sponsorship for higher studies</div>
+                        <div class="facility-item">Scholarship assistance from various foundations</div>
+                    </div>
+                </div>
+
+                <!-- Pre & Primary School -->
+                <div class="program-section">
+                    <h2>Pre &amp; Primary School</h2>
+                    <p>Our Pre &amp; Primary School provides quality foundational education for young children in a nurturing and supportive environment. We focus on holistic development, ensuring that each child receives personalized attention and care.</p>
+                    <p><strong>Key Offerings:</strong></p>
+                    <ul style="color: var(--secondary-text); margin-left: 2rem; line-height: 1.8;">
+                        <li>Age-appropriate curriculum focusing on fundamental skills</li>
+                        <li>Experienced and caring teachers</li>
+                        <li>Interactive learning methods</li>
+                        <li>Safe and child-friendly facilities</li>
+                        <li>Focus on character building and values</li>
+                    </ul>
+                </div>
+
+                <!-- Higher Secondary School -->
+                <div class="program-section">
+                    <h2>T.V. Ramamurthi Higher Secondary School</h2>
+                    <p>Our Higher Secondary School offers comprehensive education that prepares students for higher education and successful careers. We provide a rigorous academic program combined with co-curricular activities.</p>
+                    <p><strong>Academic Programs:</strong></p>
+                    <ul style="color: var(--secondary-text); margin-left: 2rem; line-height: 1.8;">
+                        <li>Secondary education (Classes 8-10)</li>
+                        <li>Higher secondary education (Classes 11-12)</li>
+                        <li>Multiple academic streams available</li>
+                        <li>Board exam preparation and guidance</li>
+                        <li>Career counseling and college admission support</li>
+                        <li>NEET and competitive exam preparation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- IMPACT PAGE -->
+    <div id="impact" class="page-section">
+        <div class="container">
+            <h1 class="section-title">Our Impact</h1>
+
+            <div class="about-content" style="margin-bottom: 3rem;">
+                <h2>Why Your Support Matters</h2>
+                <p>For over 93 years, Avvai Home has been transforming lives through education and care. Every donation, no matter the size, makes a significant difference in the lives of the girls we serve.</p>
+            </div>
+
+            <!-- Impact Metrics -->
+            <div class="cards-grid" style="margin-bottom: 3rem;">
+                <div class="card">
+                    <h3 style="color: var(--accent-green); font-size: 2.5rem;">900+</h3>
+                    <p><strong>Girls Receiving Education Annually</strong></p>
+                    <p>We provide comprehensive education to over 900 girls each year, giving them the foundation for a successful future.</p>
+                </div>
+                <div class="card">
+                    <h3 style="color: var(--accent-green); font-size: 2.5rem;">180</h3>
+                    <p><strong>Girls with Complete Free Support</strong></p>
+                    <p>Free shelter, food, clothing, education, and medical aid for 180 girls who have nowhere else to turn.</p>
+                </div>
+                <div class="card">
+                    <h3 style="color: var(--accent-green); font-size: 2.5rem;">130</h3>
+                    <p><strong>Board Exam Success</strong></p>
+                    <p>Every year, 130 girls successfully pass their board exams, opening doors to higher education and better opportunities.</p>
+                </div>
+                <div class="card">
+                    <h3 style="color: var(--accent-green); font-size: 2.5rem;">25</h3>
+                    <p><strong>Graduates</strong></p>
+                    <p>25 students graduate annually from higher education programs, ready to lead independent, dignified lives.</p>
+                </div>
+            </div>
+
+            <!-- Donation Impact -->
+            <h2 class="section-title">What Your Donation Provides</h2>
+            <div class="cards-grid">
+                <div class="card" style="border-top: 4px solid var(--accent-green);">
+                    <h3>₹500</h3>
+                    <p>School supplies for one student for an entire semester</p>
+                </div>
+                <div class="card" style="border-top: 4px solid var(--accent-green);">
+                    <h3>₹1,000</h3>
+                    <p>One day of nutritious meals for all 189 children</p>
+                </div>
+                <div class="card" style="border-top: 4px solid var(--accent-green);">
+                    <h3>₹5,000</h3>
+                    <p>School uniforms for 10 students</p>
+                </div>
+                <div class="card" style="border-top: 4px solid var(--accent-green);">
+                    <h3>₹10,000</h3>
+                    <p>Medical care and health checkups for all residents for one month</p>
+                </div>
+                <div class="card" style="border-top: 4px solid var(--accent-green);">
+                    <h3>₹25,000</h3>
+                    <p>Educational materials and technology support for one year</p>
+                </div>
+                <div class="card" style="border-top: 4px solid var(--accent-green);">
+                    <h3>₹50,000+</h3>
+                    <p>Scholarship support for higher education or building maintenance</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <button class="btn btn-primary" onclick="showPage('donate')">Make a Donation</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DONATE PAGE -->
+    <div id="donate" class="page-section">
+        <div class="container">
+            <h1 class="section-title">Support Our Mission</h1>
+
+            <div class="about-content" style="margin-bottom: 3rem;">
+                <h2>Your Contribution Makes a Difference</h2>
+                <p>Your generous donations help us continue our mission of providing education, shelter, and care to girls in need. Every contribution, big or small, creates a lasting impact.</p>
+            </div>
+
+            <!-- Donation Needs -->
+            <h2 class="section-title">Where Your Donation Goes</h2>
+            <div class="donation-needs">
+                <div class="need-card">
+                    <h3>Teachers Salary</h3>
+                    <p>Supporting qualified educators who shape young minds</p>
+                </div>
+                <div class="need-card">
+                    <h3>Building Maintenance</h3>
+                    <p>Keeping our facilities safe and well-maintained</p>
+                </div>
+                <div class="need-card">
+                    <h3>Utilities</h3>
+                    <p>Electricity and water charges for daily operations</p>
+                </div>
+                <div class="need-card">
+                    <h3>Food Expenditure</h3>
+                    <p>Nutritious meals for all 189 residents</p>
+                </div>
+                <div class="need-card">
+                    <h3>Uniforms</h3>
+                    <p>School uniforms for all students</p>
+                </div>
+                <div class="need-card">
+                    <h3>Higher Education</h3>
+                    <p>Financial support for college and professional courses</p>
+                </div>
+            </div>
+
+            <!-- Tax Benefit -->
+            <div class="tax-benefit">
+                <h3>Tax Benefits Available</h3>
+                <p>Donations to Avvai Home are eligible for exemption under Section 80G of the Income Tax Act 1961</p>
+            </div>
+
+            <!-- Donation Methods -->
+            <h2 class="section-title">How to Donate</h2>
+
+            <!-- Bank Transfer -->
+            <div class="bank-details">
+                <h3>Bank Transfer (NEFT/RTGS/IMPS)</h3>
+                <div class="detail-row">
+                    <div class="detail-label">Account Holder:</div>
+                    <div class="detail-value">Avvai Home Orphanage</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Bank Name:</div>
+                    <div class="detail-value">TNSC Bank (The Tamil Nadu State Apex Co-operative Bank Ltd)</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Branch:</div>
+                    <div class="detail-value">No.32, First Main Road, Gandhi Nagar, Adyar, Chennai – 600020</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Account Number:</div>
+                    <div class="detail-value"><strong>202035194</strong></div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">IFSC Code:</div>
+                    <div class="detail-value"><strong>TNSC 0000001</strong></div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">MICR Code:</div>
+                    <div class="detail-value">600091002</div>
+                </div>
+            </div>
+
+            <!-- Cheque Payment -->
+            <div class="bank-details">
+                <h3>Cheque Payment</h3>
+                <p style="margin-bottom: 1rem; color: var(--secondary-text);">Make your cheque payable to <strong>"Avvai Home Orphanage"</strong> and mail it to:</p>
+                <div class="detail-row">
+                    <div class="detail-label">Address:</div>
+                    <div class="detail-value">Avvai Home &amp; Orphanage<br>No 24/41, Besant Avenue Road<br>Adyar, Chennai - 600 020</div>
+                </div>
+            </div>
+
+            <!-- Other Methods -->
+            <div class="bank-details">
+                <h3>Other Ways to Help</h3>
+                <ul style="color: var(--secondary-text); margin-left: 2rem; line-height: 2;">
+                    <li>In-kind donations of educational materials, books, or supplies</li>
+                    <li>Sponsor a child's education</li>
+                    <li>Volunteer your time and skills</li>
+                    <li>Organize fundraising events</li>
+                    <li>Spread awareness about our mission</li>
+                </ul>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <p style="font-size: 1.2rem; color: var(--secondary-text); margin-bottom: 1rem;">For any questions about donations, please contact us</p>
+                <button class="btn btn-secondary" onclick="showPage('contact')">Contact Us</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ PAGE -->
+    <div id="faqs" class="page-section">
+        <div class="container">
+            <h1 class="section-title">Frequently Asked Questions</h1>
+
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h3>What is Avvai Home?</h3>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Avvai Home &amp; Orphanage is a prestigious institution established in 1931 by Dr. Muthulakshmi Reddy. It provides shelter, protection, and education to orphan girls and deserted women irrespective of caste, creed, or social status.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h3>Who founded Avvai Home?</h3>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Dr. Muthulakshmi Reddy, India's first woman medical graduate and the first woman to enter an Indian Legislature, founded Avvai Home in 1931.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h3>How many girls does Avvai Home support?</h3>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Avvai Home supports over 900 girls through its educational programs. Additionally, 180 girls receive complete free shelter, food, clothing, education, and medical aid. Currently, 189 children reside at the home with 16 staff members.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h3>What programs does Avvai Home offer?</h3>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Avvai Home offers three main programs: Residential Home (shelter and care), Pre &amp; Primary School, and T.V. Ramamurthi Higher Secondary School.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h3>What is the mission of Avvai Home?</h3>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The mission of Avvai Home is 'Life of dignity through Education.' The vision is to provide basic education to every girl and help them lead a normal life with dignity and self-respect.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h3>How can I donate to Avvai Home?</h3>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>You can donate through bank transfer (NEFT), cheque, or other means. Bank details: Account No. 202035194, IFSC Code TNSC 0000001, TNSC Bank, Gandhi Nagar, Adyar, Chennai. Donations are eligible for 80G income tax exemption.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h3>What are the visiting hours?</h3>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Avvai Home is open Monday to Saturday from 9:00 AM to 6:00 PM. The office is closed on Sundays.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h3>How can I volunteer at Avvai Home?</h3>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>You can express your interest in volunteering by contacting Avvai Home at 044 2491 3226, +91 82488 30220, or avvaihome31@yahoo.co.in. We welcome individuals passionate about making a difference in girls' lives.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h3>What facilities are available at the residential home?</h3>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The residential home features dormitories, 24x7 medical assistance, nutritious meals, clean kitchen facilities, counselling services, play areas, TV room, security cameras, online class infrastructure, library with 370+ books, laptops/tablets, NEET guidance, and more.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h3>Are donations tax-deductible?</h3>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, donations to Avvai Home are eligible for exemption under Section 80G of the Income Tax Act 1961.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h3>What is the impact of donations?</h3>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Your donations help provide education to 900+ girls annually, free shelter to 180 girls, help 130 girls pass board exams, enable 25 students to graduate, and support the overall operations of our three educational institutions.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h3>How do I contact Avvai Home?</h3>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>You can reach Avvai Home by phone at 044 2491 3226 or +91 82488 30220, by email at avvaihome31@yahoo.co.in, or by visiting the office at No 24/41, Besant Avenue Road, Adyar, Chennai - 600 020.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact" class="page-section">
+        <div class="container">
+            <h1 class="section-title">Contact Us</h1>
+
+            <div class="about-content" style="margin-bottom: 3rem; text-align: center;">
+                <h2>Get in Touch</h2>
+                <p>We'd love to hear from you! Whether you have questions, want to volunteer, or wish to support our mission, please reach out to us.</p>
+            </div>
+
+            <!-- Contact Information Cards -->
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <h3>Address</h3>
+                    <p>No 24/41, Besant Avenue Road<br>Adyar, Chennai - 600 020</p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <h3>Phone</h3>
+                    <p><a href="tel:04424913226">044 2491 3226</a></p>
+                    <p><a href="tel:+918248830220">+91 82488 30220</a></p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">✉️</div>
+                    <h3>Email</h3>
+                    <p><a href="mailto:avvaihome31@yahoo.co.in">avvaihome31@yahoo.co.in</a></p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">🌐</div>
+                    <h3>Website</h3>
+                    <p><a href="http://www.avvaihome.org" target="_blank">www.avvaihome.org</a></p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">🕐</div>
+                    <h3>Visiting Hours</h3>
+                    <p>Monday - Saturday<br>9:00 AM - 6:00 PM</p>
+                    <p style="color: var(--accent-green); font-weight: 600;">Closed on Sundays</p>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <h2 class="section-title" style="margin-top: 4rem;">Send Us a Message</h2>
+            <div class="contact-form">
+                <form onsubmit="handleFormSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Your Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Avvai Home &amp; Orphanage</h3>
+                <p>Empowering girls through education since 1931. Our mission is to provide life of dignity through education to every girl who enters our portal.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a onclick="showPage('home')">Home</a></li>
+                    <li><a onclick="showPage('founder')">About Founder</a></li>
+                    <li><a onclick="showPage('programs')">Our Programs</a></li>
+                    <li><a onclick="showPage('donate')">Donate</a></li>
+                    <li><a onclick="showPage('contact')">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p>📞 044 2491 3226<br>+91 82488 30220</p>
+                <p>✉️ avvaihome31@yahoo.co.in</p>
+                <p>📍 No 24/41, Besant Avenue Road<br>Adyar, Chennai - 600 020</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Avvai Home &amp; Orphanage. Established 1931. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-section');
+            pages.forEach(page => page.classList.remove('active'));
+
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+
+            // Update active nav link
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => link.classList.remove('active'));
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Close mobile menu if open
+            document.getElementById('navMenu').classList.remove('active');
+        }
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('active');
+        }
+
+        // FAQ accordion
+        function toggleFaq(element) {
+            const faqItem = element.parentElement;
+            const isActive = faqItem.classList.contains('active');
+
+            // Close all FAQ items
+            const allFaqItems = document.querySelectorAll('.faq-item');
+            allFaqItems.forEach(item => item.classList.remove('active'));
+
+            // Open clicked item if it wasn't active
+            if (!isActive) {
+                faqItem.classList.add('active');
+            }
+        }
+
+        // Form submission
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            alert(`Thank you for your message, ${name}! We will get back to you at ${email} soon.`);
+
+            // Reset form
+            event.target.reset();
+        }
+
+        // Update active nav link based on current page
+        document.querySelectorAll('.nav-link').forEach((link, index) => {
+            link.addEventListener('click', function() {
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
